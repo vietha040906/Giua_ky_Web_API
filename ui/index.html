@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Web API — Product endpoint</title>
+  <style>
+    :root{color-scheme:light;--page:#fff;--surface:#fff;--text:#202124;--muted:#5f6368;--line:#dadce0;--soft:#f8f9fa;--green:#16834b;--green-dark:#126b3d;--blue:#1967d2;--red:#b3261e}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--text);font:14px/1.5 Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.top{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1080px)/2));gap:20px}.site-title{font-size:18px;font-weight:600}.connection{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#9aa0a6}.dot.ok{background:var(--green)}.dot.err{background:var(--red)}main{max-width:1080px;margin:32px auto;padding:0 20px 50px}.crumb{font-size:13px;color:var(--muted);margin:0 0 22px}.crumb a{color:var(--blue);text-decoration:none}.heading{margin-bottom:26px}.heading h1{font-size:30px;font-weight:400;letter-spacing:-.5px;margin:0 0 4px}.heading p{margin:0;color:var(--muted)}.block{margin:0 0 26px}.block h2{font-size:18px;font-weight:500;margin:0 0 12px}.endpoint{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:4px;padding:13px 15px;background:var(--soft);font-family:Consolas,monospace}.method{font:700 12px Arial,sans-serif;letter-spacing:.04em;color:#fff;background:var(--green);padding:4px 8px;border-radius:3px}.path{font-weight:600}.summary{font:13px Arial,sans-serif;color:var(--muted);margin-left:3px}.form{border:1px solid var(--line);border-top:0;padding:18px;border-radius:0 0 4px 4px}.endpoint+ .form{margin-top:-1px}.fields{display:grid;grid-template-columns:minmax(240px,1.5fr) 120px 110px 110px auto;gap:12px;align-items:end}.field label{display:block;font-weight:600;font-size:12px;margin-bottom:5px}.field input,.field select{height:36px;width:100%;border:1px solid #c6c9cc;border-radius:3px;padding:0 9px;background:#fff;color:var(--text)}.field input:focus,.field select:focus{outline:2px solid #b7d7c5;border-color:var(--green)}.execute{height:36px;padding:0 18px;border:1px solid var(--green-dark);border-radius:3px;background:var(--green);color:white;font-weight:600}.execute:hover{background:var(--green-dark)}.execute:disabled,.secondary:disabled{opacity:.55;cursor:wait}.note{font-size:12px;color:var(--muted);margin:10px 0 0}.result-info{display:flex;gap:22px;flex-wrap:wrap;margin:15px 0 8px;font-size:13px;color:var(--muted)}.result-info strong{font-weight:600;color:var(--text)}.source{color:var(--green-dark)!important}.error{margin:12px 0;padding:10px 12px;border:1px solid #f1c7c4;background:#fceeed;color:var(--red);border-radius:3px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:4px}table{border-collapse:collapse;width:100%;min-width:580px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e8eaed;font-size:13px}th{background:var(--soft);font-weight:600;color:#4b4f52}tbody tr:last-child td{border-bottom:0}td.price{font-variant-numeric:tabular-nums}td.desc{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:28px}.pager{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;color:var(--muted);font-size:12px}.pager-actions{display:flex;align-items:center;gap:8px}.pager button,.secondary{height:32px;padding:0 11px;border:1px solid #c6c9cc;background:#fff;border-radius:3px;color:var(--text)}.pager button:disabled{opacity:.45;cursor:default}.advanced{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}.advanced summary{font-size:13px;font-weight:600;cursor:pointer}.advanced-content{padding:12px 0 2px}.advanced-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.advanced-row .note{margin:0}.advanced-status{margin:9px 0;color:var(--muted);font-size:12px}.headers{margin-top:12px}.headers summary{font-size:12px;color:var(--blue);cursor:pointer}.headers pre{max-height:180px;overflow:auto;padding:10px;background:var(--soft);border:1px solid var(--line);border-radius:3px;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word}.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.top{padding:0 16px}main{margin-top:24px;padding:0 16px 36px}.heading h1{font-size:25px}.fields{grid-template-columns:1fr 1fr}.field.url{grid-column:1/-1}.execute{width:100%}.summary{display:none}}
+    @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#202124;--surface:#292a2d;--text:#e8eaed;--muted:#bdc1c6;--line:#5f6368;--soft:#303134;--green:#4caf78;--green-dark:#378658;--blue:#8ab4f8;--red:#f28b82}:root:not([data-theme="light"]) .field input,:root:not([data-theme="light"]) .field select,:root:not([data-theme="light"]) .pager button,:root:not([data-theme="light"]) .secondary{background:#292a2d;color:var(--text);border-color:var(--line)}:root:not([data-theme="light"]) th{background:var(--soft)}}
+    @media(prefers-color-scheme:dark){:root[data-theme="dark"]{color-scheme:dark;--page:#202124;--surface:#292a2d;--text:#e8eaed;--muted:#bdc1c6;--line:#5f6368;--soft:#303134;--green:#4caf78;--green-dark:#378658;--blue:#8ab4f8;--red:#f28b82}:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select,:root[data-theme="dark"] .pager button,:root[data-theme="dark"] .secondary{background:#292a2d;color:var(--text);border-color:var(--line)}:root[data-theme="dark"] th{background:var(--soft)}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="site-title">Web API</div><div class="connection"><span class="dot" id="connectionDot"></span><span id="connectionText">Not connected</span></div></header>
+  <main>
+    <p class="crumb"><a href="#">API</a> / Products</p>
+    <section class="heading"><h1>Products</h1><p>Product list endpoint</p></section>
+    <section class="block" aria-labelledby="endpointTitle">
+      <h2 id="endpointTitle">GET /api/products</h2>
+      <div class="endpoint"><span class="method">GET</span><span class="path">/api/products</span><span class="summary">Retrieve products</span></div>
+      <form class="form" id="requestForm">
+        <div class="fields">
+          <div class="field url"><label for="apiUrl">API URL</label><input id="apiUrl" type="url" value="http://localhost:3000/api/products" required spellcheck="false"></div>
+          <div class="field"><label for="pageInput">Page</label><input id="pageInput" type="number" min="1" step="1" value="1"></div>
+          <div class="field"><label for="pageSize">Rows / page</label><select id="pageSize"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></div>
+          <div class="field"><label for="cacheMode">Cache</label><select id="cacheMode"><option value="on" selected>Enabled</option><option value="off">Disabled*</option></select></div>
+          <button class="execute" id="sendButton" type="submit">Execute</button>
+        </div>
+        <p class="note">Page and limit are requested from the API; client-side pagination is used until server pagination is supported. *Cache bypass requires API support.</p>
+        <details class="advanced">
+          <summary>Test controls and response details</summary>
+          <div class="advanced-content">
+            <div class="advanced-row"><button class="secondary" id="rateTestButton" type="button">Send 5 quick requests</button><span class="note">Localhost only. Checks for HTTP 429.</span></div>
+            <div class="advanced-status" id="rateTestResult" aria-live="polite"></div>
+            <div class="advanced-status">Rate-limit result: <strong id="rateStatus">Not tested</strong> · Content-Type: <strong id="contentType">—</strong> · Last request: <strong id="lastRequest">—</strong></div>
+            <details class="headers"><summary>Response headers</summary><pre id="responseHeaders">No response yet.</pre><span class="note">Only headers exposed by the API's CORS policy are shown.</span></details>
+          </div>
+        </details>
+      </form>
+      <div class="result-info" aria-live="polite"><span>Status: <strong id="statusValue">—</strong></span><span>Time: <strong id="latencyValue">—</strong></span><span>Products: <strong id="totalValue">—</strong></span><span>Source: <strong class="source" id="sourceBadge">—</strong></span></div>
+      <div id="errorBox" class="error" role="alert" hidden></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Description</th><th>Price</th></tr></thead><tbody id="productRows"><tr><td class="empty" colspan="4">Click Execute to load products.</td></tr></tbody></table></div>
+      <div class="pager"><span id="rangeSummary">No products loaded</span><div class="pager-actions"><button id="previousButton" type="button" disabled>Previous</button><span id="pageIndicator">Page 0 of 0</span><button id="nextButton" type="button" disabled>Next</button></div></div>
+    </section>
+    <footer class="footer">A small interface for testing the product API. Pagination and cache bypass depend on backend support.</footer>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const state = { products: [], page: 1, total: 0, serverPagination: false };
+      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const setConnection = (status, message) => { $('connectionDot').className = `dot ${status}`; $('connectionText').textContent = message; };
+      const render = () => {
+        const size = Number($('pageSize').value) || 10;
+        const pageCount = Math.ceil(state.total / size);
+        state.page = Math.max(1, Math.min(state.page, pageCount || 1));
+        $('pageInput').value = String(state.page);
+        const start = (state.page - 1) * size;
+        const shown = state.serverPagination ? state.products : state.products.slice(start, start + size);
+        $('productRows').innerHTML = shown.length ? shown.map((p) => `<tr><td>${escapeHtml(p.id)}</td><td>${escapeHtml(p.name)}</td><td class="desc">${escapeHtml(p.description || '—')}</td><td class="price">${p.price == null ? '—' : escapeHtml(Number(p.price).toFixed(2))}</td></tr>`).join('') : `<tr><td colspan="4" class="empty">${state.total ? 'No products on this page.' : 'No products returned.'}</td></tr>`;
+        $('rangeSummary').textContent = state.total ? `Showing ${start + 1}–${Math.min(start + shown.length, state.total)} of ${state.total}` : 'No products loaded';
+        $('pageIndicator').textContent = `Page ${pageCount ? state.page : 0} of ${pageCount}`;
+        $('previousButton').disabled = state.page <= 1;
+        $('nextButton').disabled = !pageCount || state.page >= pageCount;
+      };
+      const makeUrl = () => {
+        const url = new URL($('apiUrl').value.trim());
+        url.searchParams.set('page', String(state.page));
+        url.searchParams.set('limit', $('pageSize').value);
+        if ($('cacheMode').value === 'off') url.searchParams.set('cache', 'off'); else url.searchParams.delete('cache');
+        return url;
+      };
+      const request = async (rateTest = false) => {
+        const url = makeUrl();
+        const began = performance.now();
+        const response = await fetch(url.toString(), { headers: { Accept: 'application/json' } });
+        const headers = [...response.headers.entries()].map(([name, value]) => `${name}: ${value}`).join('\n');
+        if (!rateTest) {
+          $('statusValue').textContent = `${response.status} ${response.statusText}`;
+          $('contentType').textContent = response.headers.get('content-type') || 'Not reported';
+          $('lastRequest').textContent = new Date().toLocaleTimeString();
+          $('responseHeaders').textContent = headers || 'No response headers exposed by the browser.';
+          $('rateStatus').textContent = response.status === 429 ? `429 received${response.headers.get('retry-after') ? ` · retry in ${response.headers.get('retry-after')}s` : ''}` : 'No 429 response';
+        }
+        const raw = await response.text();
+        const elapsed = performance.now() - began;
+        if (!rateTest) $('latencyValue').textContent = `${elapsed.toFixed(0)} ms`;
+        let payload;
+        try { payload = raw ? JSON.parse(raw) : {}; } catch { throw new Error('API returned invalid JSON.'); }
+        if (!response.ok) throw new Error(payload.message || `Request failed with HTTP ${response.status}.`);
+        return { payload, status: response.status };
+      };
+      const loadProducts = async () => {
+        const button = $('sendButton');
+        $('errorBox').hidden = true;
+        button.disabled = true; button.textContent = 'Loading…'; setConnection('', 'Request in progress');
+        try {
+          const { payload } = await request();
+          if (!Array.isArray(payload.data)) throw new Error('Expected a JSON response with a data array.');
+          state.products = payload.data;
+          const page = payload.pagination || payload.meta || {};
+          state.serverPagination = Number.isFinite(Number(page.total)) && (page.page !== undefined || page.currentPage !== undefined);
+          state.total = state.serverPagination ? Number(page.total) : state.products.length;
+          state.page = state.serverPagination ? Number(page.page ?? page.currentPage) || 1 : Number($('pageInput').value) || 1;
+          $('totalValue').textContent = String(state.total);
+          $('sourceBadge').textContent = payload.source || 'Not reported';
+          render(); setConnection('ok', 'API reachable');
+        } catch (error) {
+          state.products = []; state.total = 0; state.serverPagination = false; render();
+          $('totalValue').textContent = '—'; $('sourceBadge').textContent = '—'; $('errorBox').hidden = false;
+          $('errorBox').textContent = error instanceof TypeError ? 'Could not reach the API. Check the server and CORS settings.' : error.message;
+          setConnection('err', 'Request failed');
+        } finally { button.disabled = false; button.textContent = 'Execute'; }
+      };
+      const setPage = (page) => {
+        state.page = Math.max(1, Math.floor(Number(page) || 1));
+        if (state.serverPagination) loadProducts(); else render();
+      };
+      $('requestForm').addEventListener('submit', (event) => { event.preventDefault(); loadProducts(); });
+      $('pageSize').addEventListener('change', () => setPage(1));
+      $('pageInput').addEventListener('change', () => setPage($('pageInput').value));
+      $('previousButton').addEventListener('click', () => setPage(state.page - 1));
+      $('nextButton').addEventListener('click', () => setPage(state.page + 1));
+      $('rateTestButton').addEventListener('click', async () => {
+        let target;
+        try { target = new URL($('apiUrl').value.trim()); } catch { $('rateTestResult').textContent = 'Enter a valid API URL first.'; return; }
+        if (!['localhost', '127.0.0.1', '[::1]', '::1'].includes(target.hostname)) { $('rateTestResult').textContent = 'Safety check: this test only runs against localhost.'; return; }
+        const button = $('rateTestButton'), statuses = [];
+        button.disabled = true; $('rateTestResult').textContent = 'Sending five requests…';
+        try {
+          for (let i = 0; i < 5; i++) { const result = await request(true); statuses.push(result.status); }
+          const limited = statuses.filter((status) => status === 429).length;
+          $('rateTestResult').textContent = limited ? `${limited} of 5 requests were limited. Statuses: ${statuses.join(', ')}.` : `No rate limit observed. Statuses: ${statuses.join(', ')}.`;
+          $('rateStatus').textContent = limited ? `${limited} of 5 limited` : 'No 429 response';
+        } catch (error) { $('rateTestResult').textContent = error instanceof TypeError ? 'Could not reach localhost API or CORS blocked the request.' : error.message; }
+        finally { button.disabled = false; }
+      });
+      $('pageSize').addEventListener('change', () => { try { $('requestEndpoint'); } catch {} });
+    })();
+  </script>
+</body>
+</html>
