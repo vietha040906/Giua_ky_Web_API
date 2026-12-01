@@ -1,5 +1,11 @@
 Mid-Term Project: RESTful Web Service
 
+Võ Huỳnh Duy Tân 
+524H0187
+
+Nguyễn Việt Hà
+524H0152
+
  Technology Stack
 
 Backend: Node.js, Express.js
