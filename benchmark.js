@@ -14,7 +14,7 @@ export default function () {
   //---------------------
 
   // LẦN 2 (TEST KHÔNG CACHE)
-   const url = 'http://localhost:3000/api/products?page=1&limit=10&cache=off';
+   const url = 'http://localhost:3000/api/products?page=1&limit=10';
   
 
   const res = http.get(url);
