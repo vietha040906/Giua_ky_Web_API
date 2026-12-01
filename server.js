@@ -29,6 +29,7 @@ const apiLimiter = rateLimit({
 });
 
 // Áp dụng Rate-limiting cho toàn bộ đường dẫn /api
+
 app.use('/api', apiLimiter);
 
 // Routes
