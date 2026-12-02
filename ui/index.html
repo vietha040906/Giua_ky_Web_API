@@ -89,7 +89,7 @@
         if (!rateTest) $('latencyValue').textContent = `${elapsed.toFixed(0)} ms`;
         let payload;
         try { payload = raw ? JSON.parse(raw) : {}; } catch { throw new Error('API returned invalid JSON.'); }
-        if (!response.ok) throw new Error(payload.message || `Request failed with HTTP ${response.status}.`);
+        if (!response.ok && !(rateTest && response.status === 429)) throw new Error(payload.message || `Request failed with HTTP ${response.status}.`);
         return { payload, status: response.status };
       };
       const loadProducts = async () => {
