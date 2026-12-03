@@ -114,3 +114,5 @@ k6 run benchmark.js
 
 
 Check the CLI output for http_req_duration (Latency) and http_reqs (Throughput).
+
+Walkthrough video: https://youtu.be/7jWb8yqE6n0?si=tkGaS8PhAB2nCkAO
